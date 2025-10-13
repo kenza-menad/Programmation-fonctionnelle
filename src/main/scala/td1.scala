@@ -27,11 +27,12 @@ object Td1 {
 
   // informationTag qui permet de connaître les informations contenant un tag
   def informationTag(tag: String)(infos: List[Information]): List[Information] =
-    infos.filter(_.tags.contains(tag))
-
+    infos.filter(_.tags.contains(tag))//<==>I==>I.TAGS.CONTAIns(tag)
   // informationTagOneOf qui permet de connaître les informations contenant un ou plusieurs tags pris dans une liste
   def informationTagOneOf(tags: List[String])(infos: List[Information]): List[Information] =
     infos.filter(info => info.tags.exists(tags.contains))
+       // ou le faire comme ca  def informationTAGOneOf(tag: String)(information:List[Information]):List[Information]={
+        //informations.filtre(.tags.contains(tag))}
 
   // informationMessageSuchThat qui permet de connaître les informations qui satisfont une condition donnée portant sur le message
   def informationMessageSuchThat(condition: String => Boolean)(infos: List[Information]): List[Information] =
@@ -41,7 +42,20 @@ object Td1 {
   def informationCountry(country: String)(infos: List[Information]): List[Information] =
     infos.filter(_.country == country)
 
-  @main def test(): Unit = {
+
+    //patie 1.b
+    // la partie la plus difficile du td
+    def selection[T](x:Information=>T)(y:T=>Boolean)(is:List[Information]):List[Information]={
+      is.filter(x.andThen(y)(_))
+
+      //ou
+      is.filter(i=>y(x(i)))
+    }
+    
+    def génèrePaire[T,U](f:Int=>T)(g:Int=>U)(x:Int):(T,U)=(f(x),g(x))
+
+    }
+    @main def test(): Unit = {
     val rawInformation = List(
       "2017-05-08T14:39:06 -- France -- This is an information -- tag1 -- 2€",
       "2017-05-08T14:49:06 -- UK -- This is another information -- tag1,tag2 -- 4€",
@@ -69,4 +83,24 @@ object Td1 {
     val totalPrice = informationCountry("France")(information).map(_.price).sum
     println(totalPrice)
   }
-}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+val messageSelecteur=selecteur(i=>i.mesage)
+val tagSelecteur=selection(_.tag)
+val countrySelecteur=selection(_.timestamp)
+println(messageSelecteur(_.contains("newer"))(information))
+println(messageSelecteur(_.startsWith("This"))(information))
+println(messageSelecteur(_.contains("Tags1"))(information))
+println(tagSelecteur)
+//f;g ==>i=>f(g(i)) la sortie de g c'est f
+//le type de ; ((A=>B),(c==>D))-->(E==>F)
+//le type de i c'est I 
+//f=(A=>B)
+//g=(c==>D)
+
+
+////f;g ==>i=>f(g(i)) la sortie de g c'est f
+//donc ((A==>B),(C==>A))
+
+//
+//; :(A->B,(I->A))->(I->B)
+//;(f,g)(i)
